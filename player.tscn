@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://cratsa6ccn3hy"]
+
+[ext_resource type="Texture2D" uid="uid://c0ofiwr1ke3op" path="res://assets/Banjo_tiles.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://bapah2jpsqoun" path="res://player.gd" id="1_onrkg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yf5fn"]
+radius = 4.0
+height = 10.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(84, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(36, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(48, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(60, 0, 12, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
+atlas = ExtResource("1_4flbx")
+region = Rect2(72, 0, 12, 12)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onrkg")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3pqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hqtel")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sweqy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hs0m")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 12.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=551480430]
+script = ExtResource("1_onrkg")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=376031556]
+scale = Vector2(0.36, 0.56)
+zoom = Vector2(4, 4)
+position_smoothing_enabled = true
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=992230469]
+z_index = 1
+scale = Vector2(0.36, 0.56)
+shape = SubResource("CapsuleShape2D_yf5fn")
+
+[node name="Animation" type="AnimatedSprite2D" parent="." unique_id=37440895]
+position = Vector2(-1, -1)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"run"
+frame_progress = 0.6444307
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=928280140]
